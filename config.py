@@ -36,10 +36,6 @@ DEPARTMENTS = [
 ]
 OTHER_DEPT = "Other"
 
-# Responses before this time (US Eastern) used the old school-based Q1, so
-# they are kept in the database and CSV export but left out of the analysis.
-DATA_START = "2026-11-30 13:26:00"
-
 # ---------------------------------------------------------------------------
 # The 10-question questionnaire
 #   kind = "category" | "scale" | "number"
