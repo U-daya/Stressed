@@ -41,6 +41,7 @@ def clean(df: pd.DataFrame) -> pd.DataFrame:
     if df is None or len(df) == 0:
         return pd.DataFrame(columns=CFG.COLUMNS)
     d = df.copy()
+    d = d[d["timestamp"].astype(str) >= CFG.DATA_START]
     for q in CFG.QUESTIONS:
         if q["kind"] != "category":
             d[q["key"]] = pd.to_numeric(d[q["key"]], errors="coerce")
