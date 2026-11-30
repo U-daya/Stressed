@@ -60,7 +60,9 @@ def clean(df: pd.DataFrame) -> pd.DataFrame:
 
 def comparison_set(d: pd.DataFrame, min_n: int = 2) -> pd.DataFrame:
     """Rows used for between-department tests: drop 'Other' and tiny groups."""
-    d = d[d[CFG.DEPT_COL] != CFG.OTHER_DEPT]
+    # Only current departments; old answers (e.g. "Engineering (SOE)") are left out.
+    real = [x for x in CFG.DEPARTMENTS if x != CFG.OTHER_DEPT]
+    d = d[d[CFG.DEPT_COL].isin(real)]
     counts = d[CFG.DEPT_COL].value_counts()
     keep = counts[counts >= min_n].index
     return d[d[CFG.DEPT_COL].isin(keep)]
