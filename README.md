@@ -50,7 +50,7 @@ If anything shows an error: Vercel → your project → **Logs** shows the exact
 
 | # | Question | Scale | Role |
 |---|---|---|---|
-| Q1 | Which academic school/department is your major in? | SOE, SAS, RBS, SEBS, Pharmacy, Nursing, Other | Grouping |
+| Q1 | Which department is your major in? | BME, ChemE, CEE, ECE, ISE, MSE, MAE, CS, Other | Grouping |
 | Q2 | Over the past two weeks, how would you rate your overall stress level? | 1 (no stress) – 10 (extreme) | Stress |
 | Q3 | Over the past two weeks, how often have you felt overwhelmed or unable to cope? | 1 Never – 5 Very often | Stress |
 | Q4 | Average hours of sleep per night | 0–14 | Factor |

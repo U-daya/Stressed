@@ -11,13 +11,13 @@ out = sys.argv[1] if len(sys.argv) > 1 else "tests/FAKE_test_data.csv"
 n = int(sys.argv[2]) if len(sys.argv) > 2 else 180
 rng = np.random.default_rng(320)
 depts = rng.choice(C.DEPARTMENTS[:4] + ["Other"], n, p=[.25, .25, .22, .22, .06])
-shift = {"Engineering (SOE)": 1.0, "Arts & Sciences (SAS)": 0, "Business (RBS)": .3,
-         "Environmental & Biological Sciences (SEBS)": -.3, "Other": 0}
+shift = dict(zip(C.DEPARTMENTS[:4], [1.0, 0, .3, -.3]))
+shift["Other"] = 0
 rows = []
 for dpt in depts:
     sleep = np.clip(np.round(rng.normal(6.8, 1.1) * 2) / 2, 3, 11)
     credits = int(np.clip(rng.normal(15.5, 2), 9, 21))
-    study = float(np.clip(np.round(rng.normal(14 + 3 * (dpt == "Engineering (SOE)"), 6)), 0, 50))
+    study = float(np.clip(np.round(rng.normal(14 + 3 * (dpt == C.DEPARTMENTS[0]), 6)), 0, 50))
     ex = int(rng.integers(0, 8))
     nut = int(rng.integers(1, 6))
     fin = int(rng.integers(1, 6))

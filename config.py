@@ -24,12 +24,14 @@ REQ_PER_DEPT = 30
 # Departments (Q1 choices). "Other" is collected but excluded from the
 # between-department comparisons because it is not a single department.
 DEPARTMENTS = [
-    "Engineering (SOE)",
-    "Arts & Sciences (SAS)",
-    "Business (RBS)",
-    "Environmental & Biological Sciences (SEBS)",
-    "Pharmacy (EMSOP)",
-    "Nursing",
+    "Biomedical Engineering (BME)",
+    "Chemical & Biochemical Engineering (ChemE)",
+    "Civil & Environmental Engineering (CEE)",
+    "Electrical & Computer Engineering (ECE)",
+    "Industrial & Systems Engineering (ISE)",
+    "Materials Science & Engineering (MSE)",
+    "Mechanical & Aerospace Engineering (MAE)",
+    "Computer Science (CS)",
     "Other",
 ]
 OTHER_DEPT = "Other"
@@ -47,7 +49,7 @@ LIKERT_QUALITY = ["Very poor", "Poor", "Fair", "Good", "Excellent"]             
 
 QUESTIONS = [
     dict(key="q1_dept", num=1, kind="category", role="group",
-         text="Which academic school/department is your major in?",
+         text="Which department is your major in?",
          options=DEPARTMENTS, short="Department"),
 
     dict(key="q2_stress", num=2, kind="scale", role="stress",
