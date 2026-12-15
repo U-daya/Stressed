@@ -9,7 +9,6 @@ Routes (Vercel detects this FastAPI "app" automatically):
 """
 from __future__ import annotations
 
-import os
 import sys
 import time
 import uuid
@@ -21,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import pandas as pd  # noqa: E402
 from fastapi import FastAPI, HTTPException  # noqa: E402
-from fastapi.responses import JSONResponse, Response  # noqa: E402
+from fastapi.responses import JSONResponse  # noqa: E402
 
 import config as C  # noqa: E402
 import stats_engine as S  # noqa: E402
