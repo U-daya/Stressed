@@ -1,7 +1,7 @@
 /* app.js -- shared page code: navigation, survey form, result gauge, results renderer. */
 
 const PAGES = [["/", "Take the survey"], ["/results", "Results"],
-               ["/methodology", "Methodology"], ["/admin", "Team"]];
+               ["/methodology", "Methodology"]];
 
 function header() {
   const here = location.pathname.replace(/\.html$/, "").replace(/\/index$/, "/") || "/";
@@ -324,27 +324,6 @@ async function methodologyPage() {
   document.getElementById("qtable").innerHTML =
     `<table><thead><tr><th scope="col">#</th><th scope="col" style="text-align:left">Question</th>
      <th scope="col" style="text-align:left">Answer options</th><th scope="col" style="text-align:left">Role</th></tr></thead><tbody>${rows}</tbody></table>`;
-}
-
-/* ------------------------------------------------------------------ */
-/* Team page                                                             */
-/* ------------------------------------------------------------------ */
-function adminPage() {
-  const f = document.getElementById("af"), msg = document.getElementById("amsg");
-  f.addEventListener("submit", async e => {
-    e.preventDefault(); msg.innerHTML = "";
-    const r = await fetch("/api/export", { headers: { "X-Admin-Password": f.pw.value } });
-    if (!r.ok) {
-      let d = "The download didn't work. Try again."; try { d = (await r.json()).detail; } catch {}
-      msg.innerHTML = `<div class="error" style="margin-top:14px">${esc(d)}</div>`; return;
-    }
-    const text = await r.text();
-    const n = Math.max(0, text.trim().split("\n").length - 1);
-    const url = URL.createObjectURL(new Blob([text], {type: "text/csv"}));
-    const a = Object.assign(document.createElement("a"), {href: url, download: "stress_survey_responses.csv"});
-    document.body.appendChild(a); a.click(); a.remove();
-    msg.innerHTML = `<div class="verdict ok" style="margin-top:14px">Downloaded ${n} responses.</div>`;
-  });
 }
 
 header();

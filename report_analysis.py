@@ -8,7 +8,7 @@ Output (folder report_output/):
     tables/*.csv                                (every statistical table)
     results_summary.md                          (all test results in words + numbers)
 
-Download the CSV from the app's "Team / Admin" page (or from the Google Sheet).
+Download the CSV from /api/export with the team password (or from the Google Sheet).
 Uses the SAME stats_engine as the web app, so numbers always match the app.
 """
 import sys

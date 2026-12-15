@@ -8,7 +8,6 @@ Web application for the IE 320 Engineering Statistics group project *"What Makes
 | `/` **Take the Survey** | The 10 questions. Each response is saved, and the student instantly sees **Under Stress** or **Stress-Free** |
 | `/results` **Results & Analysis** | Every statistical analysis, recomputed live from all responses, with tables and charts |
 | `/methodology` | Questionnaire, classification rule, and methods |
-| `/admin` **Team / Admin** | Password-protected CSV download of the dataset |
 
 ---
 
@@ -89,7 +88,8 @@ otherwise Stress-Free. 50 is where both answers sit at the middle of their scale
 | `tests/make_test_data.py` | **Fake** data for testing only. Never put it in the report |
 
 ## Making the report figures and tables
-1. On `/admin`, enter the team password and download the CSV.
+1. Download the CSV with the team password:
+   `curl -H "X-Admin-Password: YOUR_PASSWORD" https://ru-stressed.vercel.app/api/export -o stress_survey_responses.csv`
 2. On your computer:
    ```bash
    pip install -r requirements-report.txt
