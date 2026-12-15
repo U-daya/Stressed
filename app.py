@@ -5,13 +5,11 @@ Routes (Vercel detects this FastAPI "app" automatically):
   GET  /api/questions   the 10-question questionnaire (from config.py)
   POST /api/submit      validate + save one response, return the classification
   GET  /api/results     all statistical analyses on the current data
-  GET  /api/export      download the dataset as CSV (needs ADMIN_PASSWORD)
   GET  /api/health      quick check that the app and database are connected
 """
 from __future__ import annotations
 
 import os
-import secrets
 import sys
 import time
 import uuid
@@ -22,7 +20,7 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import pandas as pd  # noqa: E402
-from fastapi import FastAPI, Header, HTTPException  # noqa: E402
+from fastapi import FastAPI, HTTPException  # noqa: E402
 from fastapi.responses import JSONResponse, Response  # noqa: E402
 
 import config as C  # noqa: E402
@@ -103,19 +101,6 @@ def results():
     store = get_store()
     return JSONResponse(V.sanitize(V.results_payload(_data(), store.name)),
                         headers={"Cache-Control": "no-store"})
-
-
-@app.get("/api/export")
-def export(x_admin_password: str = Header(default="")):
-    pw = os.environ.get("ADMIN_PASSWORD")
-    if not pw:
-        raise HTTPException(403, "ADMIN_PASSWORD is not set in the Vercel project settings.")
-    if not secrets.compare_digest(x_admin_password, pw):
-        raise HTTPException(401, "Wrong password.")
-    raw = get_store().load()
-    return Response(raw.to_csv(index=False), media_type="text/csv",
-                    headers={"Content-Disposition": "attachment; filename=stress_survey_responses.csv",
-                             "Cache-Control": "no-store"})
 
 
 @app.get("/api/health")

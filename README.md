@@ -23,9 +23,7 @@ You need a GitHub account and a Vercel account (sign up at vercel.com **with Git
 ### 2. Import it into Vercel
 1. On vercel.com click **Add New… → Project**, then **Import** next to `ie320-stress-survey`.
 2. Leave **Framework Preset = Other** and the other settings as they are.
-3. Open **Environment Variables** and add  
-   `ADMIN_PASSWORD` = a password your team chooses (protects the CSV download).
-4. Click **Deploy**. The first deploy takes 1–2 minutes.
+3. Click **Deploy**. The first deploy takes 1–2 minutes.
 
 ### 3. Add the database
 1. In the new project, open the **Storage** tab, click **Create Database**, choose **Neon** (Serverless Postgres),
@@ -81,15 +79,14 @@ otherwise Stress-Free. 50 is where both answers sit at the middle of their scale
 | `stats_engine.py`, `ols.py` | All statistics. `ols.py` is least-squares regression in plain numpy (textbook matrix formulas); `tests/check_against_statsmodels.py` confirms it matches statsmodels exactly |
 | `storage.py` | Saves and loads responses (Postgres on Vercel, CSV on a laptop) |
 | `views.py`, `charts.py` | Builds the results page content and charts |
-| `api/index.py` | Backend API (FastAPI): `/api/questions`, `/api/submit`, `/api/results`, `/api/export`, `/api/health` |
+| `api/index.py` | Backend API (FastAPI): `/api/questions`, `/api/submit`, `/api/results`, `/api/health` |
 | `public/` | The web pages (HTML/CSS/JS + plotly.js) |
 | `report_analysis.py` | Makes the report figures and tables from the downloaded CSV |
 | `dev_server.py` | Runs the whole app on your own computer |
 | `tests/make_test_data.py` | **Fake** data for testing only. Never put it in the report |
 
 ## Making the report figures and tables
-1. Download the CSV with the team password:
-   `curl -H "X-Admin-Password: YOUR_PASSWORD" https://ru-stressed.vercel.app/api/export -o stress_survey_responses.csv`
+1. Export the responses as a CSV (from the Neon database in Vercel's **Storage** tab, or from the Google Sheet) and save it as `stress_survey_responses.csv`.
 2. On your computer:
    ```bash
    pip install -r requirements-report.txt
